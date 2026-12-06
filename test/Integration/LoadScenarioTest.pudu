@@ -1,3 +1,5 @@
+// pudu-lint: allow-file W7102
+// These suites assert against literal fake secrets, never real credentials.
 /** @Test.Integration.LoadScenario.Suite — a project loaded end to end */
 module Integration.LoadScenarioTest
 

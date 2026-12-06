@@ -40,7 +40,7 @@ fn main() -> Int {
 pudu install @chrismichaelps/pudu-lang-environment
 ```
 
-It needs [Pudu 0.1.3 or later](https://www.pudu-lang.org/download) and brings in
+It needs [Pudu 0.1.4 or later](https://www.pudu-lang.org/download) and brings in
 [`@chrismichaelps/pudu-lang-validator`](https://github.com/chrismichaelps/pudu-lang-validator) for
 typed settings. Every module the package ships is `PuduLangEnvironment` or under it, so it takes no
 module name from the program that installs it.

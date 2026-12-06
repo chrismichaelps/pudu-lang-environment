@@ -1,3 +1,5 @@
+// pudu-lint: allow-file W7102
+// This suite asserts against a literal fake secret, never a real credential.
 /** @Test.Variables.Suite — the settled view and its typed reads */
 module PuduLangEnvironment.VariablesTest
 
