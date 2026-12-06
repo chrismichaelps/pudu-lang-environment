@@ -5,6 +5,15 @@ tags: [changelog]
 
 # Changelog
 
+## 2026-12-05 — Pudu 0.1.4 attribute declarations (#6)
+
+- Declared `env(Str)`, `default(Str)`, and `secret` in [[src/PuduLangEnvironment/Binding]], so the
+  derives compile under 0.1.4's rule that every attribute a derive reads is declared.
+- Raised the language floor to `>=0.1.4 <0.2.0`, pinned CI to 0.1.4, and allowed W7102 in the five
+  test suites that assert against literal fake secrets.
+- Prepared 0.1.1; check, fmt, lint, 20 suites (376 assertions), `pudu doc`, and `pudu api` are
+  clean under 0.1.4.
+
 ## 2026-10-07 — Initial release 0.1.0 (#1)
 
 - Released 0.1.0 as tag `v0.1.0` with a GitHub release and the API documentation in the
@@ -53,4 +62,4 @@ tags: [changelog]
 
 ## Referenced by
 
-[[00-INDEX]] · [[handoffs/2026-10-07-initial-package]]
+[[00-INDEX]] · [[handoffs/2026-10-07-initial-package]] · [[handoffs/2026-12-05-pudu-0-1-4]]

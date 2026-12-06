@@ -9,6 +9,15 @@ import PuduLangEnvironment.Domain.Values as Values
 import PuduLangEnvironment as Environment
 import PuduLangEnvironment.Variables as Variables
 
+/// `@env("NAME")` reads the field from the named variable.
+export attribute env(Str)
+
+/// `@default("text")` supplies the field's text when its variable is unset.
+export attribute default(Str)
+
+/// `@secret` renders the field as a placeholder whatever its type.
+export attribute secret
+
 /** @Environment.Binding.Variable — a type one variable's text spells */
 export trait Variable {
   /// The value the text of `key` spells; `None` text means the variable is unset or empty.
