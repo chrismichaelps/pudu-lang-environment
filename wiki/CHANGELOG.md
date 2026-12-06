@@ -5,6 +5,12 @@ tags: [changelog]
 
 # Changelog
 
+## 2026-12-05 — Release 0.1.1 (#6)
+
+- Released 0.1.1 as tag `v0.1.1` with a GitHub release and the API reference attached; the registry
+  serves `@chrismichaelps/pudu-lang-environment@0.1.1`. The package needs Pudu 0.1.4 or later
+  ([[handoffs/2026-12-05-pudu-0-1-4]]).
+
 ## 2026-12-05 — Pudu 0.1.4 attribute declarations (#6)
 
 - Declared `env(Str)`, `default(Str)`, and `secret` in [[src/PuduLangEnvironment/Binding]], so the
