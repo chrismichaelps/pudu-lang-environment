@@ -20,6 +20,12 @@ Records read from variables by derivation, and rendered with their secrets hidde
 ### Signatures
 
 ```pudu
+export attribute env(Str)
+
+export attribute default(Str)
+
+export attribute secret
+
 export trait Variable {
   fn fromVariable(key: Str, text: Option[Str]) -> Result[Self, Environment.Problem]
   fn optional() -> Bool
@@ -61,7 +67,9 @@ export derive Redacted for T: Record
 ## Algorithm
 
 1. A field reads the variable `@env("NAME")` names, else its own name in upper snake case
-   ([[src/PuduLangEnvironment/Domain/Keys]]).
+   ([[src/PuduLangEnvironment/Domain/Keys]]). The `env`, `default`, and `secret` attributes are
+   declared here: 0.1.4 requires every attribute a derive reads to be declared, with the literal
+   kinds it accepts.
 2. An unset or empty variable takes `@default("text")` when the field has one.
 3. First pass: every required field whose variable is unset and has no default is gathered, and
    all of them are refused at once as `Missing`.
@@ -74,6 +82,8 @@ export derive Redacted for T: Record
 ## Negative Logic (Prohibited Paths)
 
 - No conversion refusal holds the text it refused ([[decisions/ADR-0001-problems-never-carry-values]]).
+- Do not read an attribute this module has not declared: 0.1.4 reports E3104 and names the missing
+  declaration. `@env` and `@default` take one `Str`; `@secret` takes none.
 - The gathering pass asks `optional()`, never `fromVariable`: a nested static call through a type
   parameter inside `Meta.collect` fails on the 0.1.3 compiler
   ([pudu-lang#457](https://github.com/chrismichaelps/pudu-lang/issues/457)).
@@ -103,6 +113,11 @@ DEPTH 0.8 (DEEP). Tested by `test/PuduLangEnvironment/BindingTest.pudu` and
   would be printed by the one function meant to be safe. The type decides; the attribute only adds
   fields of other types. _Rejected:_ rendering unmarked fields with `show` (a forgotten attribute
   leaks).
+- **Q:** Why declare the attributes in the derive module instead of letting the compiler infer them?
+  **A:** 0.1.4 admits an attribute only where a declaration names it and its argument kinds, so the
+  declaration is the contract users write against. The derive module is the module every caller
+  already imports to reach `Bind` and `Redacted`. _Rejected:_ an implicit list in the compiler
+  (attributes would be global and unchecked).
 - **Q:** Why does `Redacted` need its fields to be `Variable` types?
   **A:** Rendering goes through the same trait that reads them, so a settings record derives both
   with no extra trait. The recursion into `Option` is an instance call, which `Meta.collect`
@@ -111,4 +126,4 @@ DEPTH 0.8 (DEEP). Tested by `test/PuduLangEnvironment/BindingTest.pudu` and
 
 ## Referenced by
 
-[[CHANGELOG]] · [[architecture/LANGUAGE]] · [[architecture/_MOC]] · [[decisions/ADR-0005-binding-by-derivation]] · [[handoffs/2026-10-07-initial-package]] · [[src/PuduLangEnvironment/Constants/Names]] · [[src/PuduLangEnvironment/Domain/Keys]] · [[src/PuduLangEnvironment/Domain/Values]] · [[src/PuduLangEnvironment/Settings]] · [[src/PuduLangEnvironment/Variables]] · [[src/PuduLangEnvironment/_MOC]]
+[[CHANGELOG]] · [[grammar/pudu]] · [[handoffs/2026-12-05-pudu-0-1-4]] · [[architecture/LANGUAGE]] · [[architecture/_MOC]] · [[decisions/ADR-0005-binding-by-derivation]] · [[handoffs/2026-10-07-initial-package]] · [[src/PuduLangEnvironment/Constants/Names]] · [[src/PuduLangEnvironment/Domain/Keys]] · [[src/PuduLangEnvironment/Domain/Values]] · [[src/PuduLangEnvironment/Settings]] · [[src/PuduLangEnvironment/Variables]] · [[src/PuduLangEnvironment/_MOC]]

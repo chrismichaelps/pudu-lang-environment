@@ -1,16 +1,17 @@
 ---
 type: grammar
 language: Pudu
-version: "0.1.3"
+version: "0.1.4"
 tags: [grammar]
 aliases: [Grammar — Pudu, Pudu Grammar]
 ---
 
 # Grammar — Pudu
 
-The Pudu surface this repository is written against, pinned to compiler `0.1.3` as published in
-its release archive. Where this page and the compiler disagree, the compiler wins and this page is
-corrected in the same change.
+The Pudu surface this repository is written against, pinned to compiler `0.1.4` as published in
+its release archive. The package's language floor is `>=0.1.4 <0.2.0` because it declares
+attributes. Where this page and the compiler disagree, the compiler wins and this page is corrected
+in the same change.
 
 ## SDK Discovery Map
 
@@ -66,7 +67,9 @@ a [[domain/Variables|Variables]] view instead of writing into the process; see
   `export derive Trait for T: Record { ... }` and reads fields through `Std.Meta`: `Meta.build`
   constructs the record (a closure answering `Result` stops at the first `Err`), `Meta.collect`
   gathers one answer per field, and `field.has(name)` / `field.attributeOr(name, fallback)` read
-  attributes such as `@env("PORT")`, `@default("info")`, and `@secret`.
+  attributes such as `@env("PORT")`, `@default("info")`, and `@secret`. From 0.1.4 every attribute
+  a derive reads must be declared with `export attribute name(Kind, ...)`; this package declares
+  `env(Str)`, `default(Str)`, and `secret` in [[src/PuduLangEnvironment/Binding]].
 - A static trait method is called on a type: `F.fromVariable(key, text)`, `T.bind(variables)`.
 - Borrowing: `&T` parameters are read-only views; `*view` copies a borrowed value into an owned one.
 
@@ -108,9 +111,12 @@ a [[domain/Variables|Variables]] view instead of writing into the process; see
 - Rationale belongs in the mirrored page's Grill Log. No narration, history, or explanation of the
   obvious in code.
 
-## Prohibited Patterns (verified against the 0.1.3 compiler)
+## Prohibited Patterns (verified against the 0.1.4 compiler)
 
 - **A brace inside a string literal is interpolation.** A literal brace is `\{` or `\}`.
+- **A derive reading an undeclared attribute.** On 0.1.4 `field.has("env")` and
+  `field.attributeOr("env", ...)` report E3104 unless `attribute env(Str)` is declared in a loaded
+  module; the declaration's kinds must match how callers write the attribute.
 - **`Array.get(i)` and `items[i]` stop the program when `i` is out of range.** Guard the index or
   use `List.get` for an `Option`.
 - **`scope`, `module`, `where`, and `task` are keywords**; none can name a binding or a field.

@@ -1,3 +1,5 @@
+// pudu-lint: allow-file W7102
+// This suite asserts against a literal fake token, never a real credential.
 /** @Test.Settings.Suite — bound settings checked by a validator */
 module PuduLangEnvironment.SettingsTest
 
