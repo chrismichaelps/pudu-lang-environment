@@ -62,4 +62,4 @@ tags: [changelog]
 
 ## Referenced by
 
-[[00-INDEX]] · [[handoffs/2026-10-07-initial-package]]
+[[00-INDEX]] · [[handoffs/2026-10-07-initial-package]] · [[handoffs/2026-12-05-pudu-0-1-4]]
